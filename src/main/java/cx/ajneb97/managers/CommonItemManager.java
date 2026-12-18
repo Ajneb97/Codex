@@ -3,10 +3,7 @@ package cx.ajneb97.managers;
 import cx.ajneb97.Codex;
 import cx.ajneb97.model.internal.CommonVariable;
 import cx.ajneb97.model.item.*;
-import cx.ajneb97.utils.ItemUtils;
-import cx.ajneb97.utils.MiniMessageUtils;
-import cx.ajneb97.utils.OtherUtils;
-import cx.ajneb97.utils.ServerVersion;
+import cx.ajneb97.utils.*;
 import org.bukkit.Color;
 import org.bukkit.NamespacedKey;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -129,6 +126,12 @@ public class CommonItemManager {
                 }
             }
 
+            if(serverVersion.serverVersionGreaterEqualThan(serverVersion,ServerVersion.v26_4)){
+                if(isPaper){
+                    commonItem.setTooltipSplitLines(PaperUtils.getItemTooltipSplitLines(item));
+                }
+            }
+
             if(serverVersion.serverVersionGreaterEqualThan(serverVersion,ServerVersion.v1_21_R3)){
                 if(meta.hasItemModel()){
                     NamespacedKey key = meta.getItemModel();
@@ -179,6 +182,7 @@ public class CommonItemManager {
         }
 
         boolean useMiniMessage = plugin.getConfigsManager().getMainConfigManager().isUseMiniMessage();
+        boolean isPaper = plugin.getDependencyManager().isPaper();
 
         //MAIN META
         ItemMeta meta = item.getItemMeta();
@@ -271,6 +275,12 @@ public class CommonItemManager {
         item.setItemMeta(meta);
 
         //OTHER META
+        if(serverVersion.serverVersionGreaterEqualThan(serverVersion,ServerVersion.v26_4)){
+            if(isPaper){
+                PaperUtils.setItemTooltipSplitLines(item, commonItem.isTooltipSplitLines());
+            }
+        }
+
         int color = commonItem.getColor();
         if(color != 0) {
             LeatherArmorMeta meta2 = (LeatherArmorMeta) item.getItemMeta();
@@ -318,7 +328,7 @@ public class CommonItemManager {
         List<String> flags = commonItem.getFlags();
         if(flags != null) {
             for(String flag : flags) {
-                if (flag.equals("HIDE_ATTRIBUTES") && plugin.getDependencyManager().isPaper() &&
+                if (flag.equals("HIDE_ATTRIBUTES") && isPaper &&
                         serverVersion.serverVersionGreaterEqualThan(serverVersion, ServerVersion.v1_21_R1)) {
                     //Fix PAPER HIDE_ATTRIBUTES
                     ItemUtils.addDummyAttribute(meta,plugin);
@@ -370,6 +380,9 @@ public class CommonItemManager {
         }
         if(item.getTooltipStyle() != null){
             config.set(path+".tooltip_style",item.getTooltipStyle());
+        }
+        if(item.isTooltipSplitLines()){
+            config.set(path+".tooltip_split_lines",true);
         }
         if(item.getModel() != null){
             config.set(path+".model",item.getModel());
@@ -481,6 +494,7 @@ public class CommonItemManager {
 
         boolean hideTooltip = config.getBoolean(path+".hide_tooltip");
         String tooltipStyle = config.contains(path+".tooltip_style") ? config.getString(path+".tooltip_style") : null;
+        boolean tooltipSplitLines = config.getBoolean(path+".tooltip_split_lines");
         String model = config.contains(path+".model") ? config.getString(path+".model") : null;
 
         CommonItemSkullData skullData = null;
@@ -600,6 +614,7 @@ public class CommonItemManager {
         commonItem.setCustomModelComponentData(customModelComponentData);
         commonItem.setHideTooltip(hideTooltip);
         commonItem.setTooltipStyle(tooltipStyle);
+        commonItem.setTooltipSplitLines(tooltipSplitLines);
         commonItem.setModel(model);
 
         return commonItem;

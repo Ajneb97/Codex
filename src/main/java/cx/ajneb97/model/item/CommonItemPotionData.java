@@ -51,6 +51,7 @@ public class CommonItemPotionData {
     }
 
     public CommonItemPotionData clone(){
-        return new CommonItemPotionData(upgraded,extended,potionType,potionColor,new ArrayList<>(potionEffects));
+        return new CommonItemPotionData(upgraded,extended,potionType,potionColor,
+                potionEffects != null ? new ArrayList<>(potionEffects) : null);
     }
 }

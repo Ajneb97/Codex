@@ -34,6 +34,7 @@ public class CommonItemFireworkData {
     }
 
     public CommonItemFireworkData clone(){
-        return new CommonItemFireworkData(new ArrayList<>(fireworkRocketEffects),fireworkStarEffect,fireworkPower);
+        return new CommonItemFireworkData(fireworkRocketEffects != null ? new ArrayList<>(fireworkRocketEffects) : null,
+                fireworkStarEffect,fireworkPower);
     }
 }

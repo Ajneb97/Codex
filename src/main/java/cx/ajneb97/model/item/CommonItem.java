@@ -30,6 +30,7 @@ public class CommonItem {
 
     private boolean hideTooltip; // 1.20.6+
     private String tooltipStyle; // 1.21.2+
+    private boolean tooltipSplitLines; // 26.4+
     private String model; // 1.21.4+
 
     public CommonItem(String id) {
@@ -208,6 +209,14 @@ public class CommonItem {
         this.tooltipStyle = tooltipStyle;
     }
 
+    public boolean isTooltipSplitLines() {
+        return tooltipSplitLines;
+    }
+
+    public void setTooltipSplitLines(boolean tooltipSplitLines) {
+        this.tooltipSplitLines = tooltipSplitLines;
+    }
+
     public String getModel() {
         return model;
     }
@@ -240,6 +249,7 @@ public class CommonItem {
 
         commonItem.setHideTooltip(hideTooltip);
         commonItem.setTooltipStyle(tooltipStyle);
+        commonItem.setTooltipSplitLines(tooltipSplitLines);
         commonItem.setModel(model);
 
         return commonItem;

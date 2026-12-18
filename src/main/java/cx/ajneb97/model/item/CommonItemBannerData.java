@@ -26,6 +26,6 @@ public class CommonItemBannerData {
     }
 
     public CommonItemBannerData clone(){
-        return new CommonItemBannerData(new ArrayList<>(patterns),baseColor);
+        return new CommonItemBannerData(patterns != null ? new ArrayList<>(patterns) : null,baseColor);
     }
 }
