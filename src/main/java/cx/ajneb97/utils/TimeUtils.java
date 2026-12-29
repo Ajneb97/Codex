@@ -24,7 +24,7 @@ public class TimeUtils {
 		if(totalMin > 0){
 			time = totalMin+msgManager.getTimeMinutes()+" "+time;
 		}
-		if(totalHour > 24) {
+		if(totalHour >= 24) {
 			totalHour = totalHour - 24*totalDay;
 		}
 		if(totalHour > 0){
